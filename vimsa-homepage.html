@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VIMSA Dementia & Cognitive Home Care | Calgary, Alberta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F9F5EE;
+    --cream-dark: #EFE8D8;
+    --forest: #1E3A2F;
+    --forest-mid: #2C5240;
+    --forest-light: #3D6B54;
+    --gold: #B8953F;
+    --gold-light: #D4AF6A;
+    --charcoal: #2A2A2A;
+    --warm-gray: #6B6460;
+    --soft-white: #FDFAF5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ─── UTILITY ─── */
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .gold  { color: var(--gold); }
+  .center { text-align: center; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(249,245,238,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(184,149,63,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .nav-logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .nav-logo-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-cta {
+    background: var(--forest);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.25s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: #fff !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--forest);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 130px 70px 80px 70px;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; right: -1px; top: 0; bottom: 0; width: 80px;
+    background: var(--forest);
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.13;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 48px;
+    max-width: 440px;
+    font-weight: 300;
+  }
+  .hero-buttons {
+    display: flex; flex-direction: column; gap: 14px;
+    max-width: 340px;
+  }
+  .btn-primary {
+    display: block;
+    background: var(--gold);
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 32px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    display: block;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    padding: 13px 32px;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+  .hero-badge {
+    margin-top: 52px;
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-badge-icon {
+    width: 42px; height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .hero-badge-text {
+    font-size: 0.8rem; color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+  .hero-badge-text strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+  .hero-right {
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-right-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(30,58,47,0.08) 0%, transparent 60%);
+  }
+  .hero-stat-card {
+    position: absolute;
+    bottom: 48px; left: -28px;
+    background: #fff;
+    border-left: 3px solid var(--gold);
+    padding: 22px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    border-radius: 2px;
+    min-width: 220px;
+  }
+  .hero-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.06em;
+    margin-top: 5px;
+  }
+  /* hero image placeholder */
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #C8D9CF 0%, #A8C0B0 40%, #7A9E8A 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-inner {
+    text-align: center; color: rgba(30,58,47,0.4);
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero-img-inner svg { opacity: 0.3; margin-bottom: 12px; display: block; margin: 0 auto 12px; }
+
+  /* ─── SECTION WRAPPERS ─── */
+  section { position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .container-narrow { max-width: 780px; margin: 0 auto; padding: 0 40px; }
+
+  /* ─── SECTION: EMPATHY BRIDGE ─── */
+  .empathy {
+    background: var(--soft-white);
+    padding: 110px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .empathy-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .section-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--forest);
+    margin-bottom: 24px;
+  }
+  .section-headline em { font-style: italic; color: var(--gold); }
+  .body-text {
+    color: var(--warm-gray);
+    font-size: 1rem;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .body-text + .body-text { margin-top: 18px; }
+  .empathy-quote {
+    background: var(--forest);
+    padding: 50px 44px;
+    position: relative;
+  }
+  .empathy-quote::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    line-height: 0.6;
+    color: var(--gold);
+    opacity: 0.4;
+    position: absolute;
+    top: 28px; left: 32px;
+  }
+  .empathy-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .empathy-quote-attr {
+    margin-top: 22px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ─── SECTION: CHALLENGES ─── */
+  .challenges {
+    background: var(--cream);
+    padding: 110px 0;
+  }
+  .challenges-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 72px;
+  }
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .challenge-item {
+    background: var(--soft-white);
+    padding: 38px 28px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .challenge-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .challenge-item:hover { background: #fff; }
+  .challenge-item:hover::after { transform: scaleX(1); }
+  .challenge-icon {
+    width: 44px; height: 44px;
+    background: var(--cream-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+  }
+  .challenge-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .challenge-desc {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .challenges-closing {
+    text-align: center;
+    margin-top: 60px;
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+  }
+  .challenges-closing p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ─── SECTION: INTRO VIMSA ─── */
+  .intro {
+    background: var(--forest);
+    padding: 110px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro::before {
+    content: 'VIMSA';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22vw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    right: -2vw;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .intro-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .intro-left .section-eyebrow::before { background: var(--gold-light); }
+  .intro-left .section-headline { color: #fff; }
+  .intro-left .body-text { color: rgba(255,255,255,0.65); }
+  .intro-pillars {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .intro-pillar {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .intro-pillar:first-child { padding-top: 0; }
+  .intro-pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 44px;
+  }
+  .intro-pillar-content {}
+  .intro-pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .intro-pillar-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── SECTION: DIFFERENCE ─── */
+  .difference {
+    background: var(--soft-white);
+    padding: 110px 0;
+  }
+  .difference-inner {
+    display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center;
+  }
+  .difference-visual {
+    position: relative;
+  }
+  .diff-card {
+    background: var(--forest);
+    padding: 44px 38px;
+    position: relative;
+  }
+  .diff-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 28px;
+  }
+  .diff-stat {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .diff-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .diff-stat-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+  }
+  .diff-card-accent {
+    position: absolute; bottom: -18px; right: -18px;
+    width: 90px; height: 90px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .difference-benefits {
+    list-style: none;
+    margin-top: 28px;
+  }
+  .difference-benefit {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .difference-benefit:last-child { border-bottom: none; }
+  .benefit-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+    font-size: 0.7rem; color: #fff;
+  }
+  .benefit-text { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; }
+  .benefit-text strong { color: var(--forest); font-weight: 500; }
+
+  /* ─── SECTION: TRANSFORMATION ─── */
+  .transformation {
+    background: var(--cream-dark);
+    padding: 110px 0;
+  }
+  .transformation-header {
+    text-align: center; max-width: 660px; margin: 0 auto 72px;
+  }
+  .transform-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  }
+  .transform-card {
+    background: var(--soft-white);
+    padding: 48px 36px;
+    position: relative;
+  }
+  .transform-card:nth-child(2) {
+    background: var(--forest);
+  }
+  .transform-card:nth-child(2) .transform-label { color: var(--gold-light); }
+  .transform-card:nth-child(2) .transform-title { color: #fff; }
+  .transform-card:nth-child(2) .transform-text { color: rgba(255,255,255,0.6); }
+  .transform-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 18px;
+  }
+  .transform-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--forest);
+    line-height: 1.25; margin-bottom: 16px;
+  }
+  .transform-text {
+    font-size: 0.88rem; color: var(--warm-gray);
+    line-height: 1.75; font-weight: 300;
+  }
+  .transform-icon {
+    font-size: 2rem;
+    margin-bottom: 22px;
+    display: block;
+  }
+
+  /* ─── SECTION: APPROACH / STRUCTURE ─── */
+  .approach {
+    background: var(--soft-white);
+    padding: 110px 0;
+  }
+  .approach-header {
+    text-align: center; max-width: 640px; margin: 0 auto 72px;
+  }
+  .approach-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative;
+  }
+  .approach-steps::before {
+    content: '';
+    position: absolute; top: 44px; left: 12%; right: 12%; height: 1px;
+    background: var(--gold); opacity: 0.3; z-index: 0;
+  }
+  .approach-step {
+    text-align: center; padding: 0 24px; position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 88px; height: 88px;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--forest);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .approach-step:hover .step-circle {
+    background: var(--forest); color: #fff;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 500;
+    color: var(--forest); margin-bottom: 10px;
+  }
+  .step-text {
+    font-size: 0.83rem; color: var(--warm-gray);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* ─── SECTION: DIGITAL PLATFORM ─── */
+  .platform {
+    background: var(--forest);
+    padding: 110px 0;
+    position: relative; overflow: hidden;
+  }
+  .platform-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .platform-features {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 36px;
+  }
+  .platform-feature {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .platform-feature:last-child { border-bottom: none; }
+  .pf-dot {
+    width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .pf-title {
+    font-weight: 500; color: rgba(255,255,255,0.9);
+    font-size: 0.95rem; margin-bottom: 4px;
+  }
+  .pf-text {
+    font-size: 0.84rem; color: rgba(255,255,255,0.5);
+    line-height: 1.65; font-weight: 300;
+  }
+  .platform-mockup {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 32px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .mockup-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 24px;
+  }
+  .mockup-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .mockup-dot:nth-child(1) { background: #FF5F57; }
+  .mockup-dot:nth-child(2) { background: #FFBD2E; }
+  .mockup-dot:nth-child(3) { background: #28C840; }
+  .mockup-title {
+    margin-left: 8px;
+    font-size: 0.75rem; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em; font-weight: 300;
+  }
+  .mockup-row {
+    display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;
+  }
+  .mockup-bar {
+    height: 10px; background: rgba(255,255,255,0.08); border-radius: 2px; flex: 1;
+  }
+  .mockup-bar.gold { background: rgba(184,149,63,0.4); }
+  .mockup-bar.short { flex: 0.4; }
+  .mockup-block {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 18px 16px; margin-bottom: 10px; border-radius: 2px;
+  }
+  .mockup-tag {
+    display: inline-block;
+    background: rgba(184,149,63,0.2); border: 1px solid rgba(184,149,63,0.3);
+    color: var(--gold-light); font-size: 0.68rem; padding: 3px 10px;
+    border-radius: 20px; letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .mockup-label-rows { display: flex; flex-direction: column; gap: 6px; }
+  .mockup-label-row { height: 8px; background: rgba(255,255,255,0.06); border-radius: 2px; }
+  .mockup-label-row.w60 { width: 60%; }
+  .mockup-label-row.w80 { width: 80%; }
+  .mockup-label-row.w45 { width: 45%; }
+
+  /* ─── SECTION: TRUST ─── */
+  .trust {
+    background: var(--cream);
+    padding: 110px 0;
+  }
+  .trust-header {
+    text-align: center; max-width: 580px; margin: 0 auto 70px;
+  }
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    margin-bottom: 70px;
+  }
+  .trust-item {
+    background: var(--soft-white);
+    padding: 44px 36px;
+    text-align: center;
+  }
+  .trust-item-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    display: block;
+  }
+  .trust-item-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500;
+    color: var(--forest); margin-bottom: 10px;
+  }
+  .trust-item-text {
+    font-size: 0.85rem; color: var(--warm-gray);
+    line-height: 1.7; font-weight: 300;
+  }
+  .testimonial-strip {
+    background: var(--forest-mid);
+    padding: 52px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+  }
+  .testimonial {
+    position: relative; padding-left: 24px;
+    border-left: 2px solid var(--gold);
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: rgba(255,255,255,0.85); line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .testimonial-attr {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    color: var(--gold-light); text-transform: uppercase;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--cream-dark);
+    padding: 120px 0;
+  }
+  .cta-inner {
+    text-align: center; max-width: 680px; margin: 0 auto;
+  }
+  .cta-inner .section-eyebrow {
+    justify-content: center;
+  }
+  .cta-inner .section-eyebrow::before { display: none; }
+  .cta-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.2; margin-bottom: 24px;
+  }
+  .cta-headline em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 0.98rem; color: var(--warm-gray);
+    line-height: 1.8; margin-bottom: 44px; font-weight: 300;
+    max-width: 520px; margin-left: auto; margin-right: auto;
+  }
+  .cta-buttons {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .btn-cta-primary {
+    background: var(--forest);
+    color: #fff;
+    text-decoration: none;
+    padding: 20px 52px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    display: inline-block;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-cta-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .cta-reassure {
+    font-size: 0.8rem; color: var(--warm-gray); margin-top: 20px;
+  }
+  .cta-reassure span { color: var(--forest); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 0;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.04em; margin-bottom: 6px;
+  }
+  .footer-brand-sub {
+    font-size: 0.65rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+  }
+  .footer-desc {
+    font-size: 0.83rem; line-height: 1.75; font-weight: 300;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    margin-bottom: 18px; font-weight: 500;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    text-decoration: none; color: rgba(255,255,255,0.35);
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.77rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow  { animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-headline { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-sub      { animation: fadeUp 0.7s ease 0.6s both; }
+  .hero-buttons  { animation: fadeUp 0.7s ease 0.8s both; }
+  .hero-badge    { animation: fadeUp 0.7s ease 1s   both; }
+  .hero-stat-card{ animation: fadeUp 0.7s ease 1.2s both; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    nav { padding: 18px 30px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 36px 60px; }
+    .hero-left::after { display: none; }
+    .hero-right { min-height: 320px; }
+    .hero-stat-card { left: 20px; bottom: 20px; }
+    .empathy-inner, .intro-inner, .platform-inner, .difference-inner { grid-template-columns: 1fr; gap: 48px; }
+    .challenges-grid { grid-template-columns: repeat(2, 1fr); }
+    .transform-grid { grid-template-columns: 1fr; }
+    .approach-steps { grid-template-columns: repeat(2,1fr); gap: 36px 0; }
+    .approach-steps::before { display: none; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .testimonial-strip { grid-template-columns: 1fr; padding: 40px 30px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .container, .container-narrow { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-name">VIMSA</div>
+    <div class="nav-logo-sub">Dementia &amp; Cognitive Home Care</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Our Care</a></li>
+    <li><a href="#">Family Portal</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#register" class="nav-cta">Register for Care</a></li>
+  </ul>
+</nav>
+
+
+<!-- ══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Calgary's Dementia Specialists — Home Care</p>
+    <h1 class="hero-headline serif">
+      Your Parent Deserves More Than <em>Good Enough</em> Care.
+    </h1>
+    <p class="hero-sub">
+      Dementia changes everything — your parent, your family, and the life you knew. 
+      VIMSA exists for this moment. Specialized dementia home care, 
+      delivered with dignity, compassion, and genuine expertise.
+    </p>
+    <div class="hero-buttons">
+      <a href="#register" class="btn-primary">Register Your Loved One for Care</a>
+      <a href="#caregiver-apply" class="btn-secondary">Apply to Become a Caregiver</a>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">✦</div>
+      <div class="hero-badge-text">
+        <strong>Dementia-Only Care</strong><br>
+        We specialize exclusively in dementia and cognitive decline — 
+        so your family receives expert care, not generalist guesswork.
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="hero-img-inner">
+        <!-- Replace with a warm, editorial photo of a caregiver and senior -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        Caregiver + Senior Photo
+      </div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hero-stat-number serif">100%</div>
+      <div class="hero-stat-label">Dementia-Focused Caregivers</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     EMPATHY BRIDGE
+════════════════════════════════════ -->
+<section class="empathy">
+  <div class="container">
+    <div class="empathy-inner reveal">
+      <div>
+        <p class="section-eyebrow">We See You</p>
+        <h2 class="section-headline serif">
+          You didn't sign up for this.<br><em>Neither did they.</em>
+        </h2>
+        <p class="body-text">
+          One day your parent was sharp, capable, and fully themselves. 
+          Then came the forgotten names. The confusion at night. 
+          The frustration — and the heartbreak — of watching someone you love slowly disappear.
+        </p>
+        <p class="body-text" style="margin-top:18px">
+          You've been trying everything. You've researched, rearranged your life, 
+          lost sleep, and carried a weight that nobody fully understands unless they've lived it.
+        </p>
+        <p class="body-text" style="margin-top:18px">
+          You don't need to be a hero. <strong style="color:var(--forest)">You need help that actually works.</strong>
+        </p>
+      </div>
+      <div class="empathy-quote">
+        <p class="empathy-quote-text">
+          "I didn't know where to turn. The regular home care agencies had no idea 
+          how to handle Mom's agitation. VIMSA changed everything for our family."
+        </p>
+        <p class="empathy-quote-attr">— Sarah M., daughter of a VIMSA client, Calgary</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     CHALLENGES
+════════════════════════════════════ -->
+<section class="challenges">
+  <div class="container">
+    <div class="challenges-header reveal">
+      <p class="section-eyebrow" style="justify-content:center">
+        <span style="width:28px;height:1px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:12px"></span>
+        The Reality of Dementia Care
+      </p>
+      <h2 class="section-headline serif">
+        Dementia behaviors require a different kind of care.
+      </h2>
+      <p class="body-text">
+        Standard caregivers are not trained for this. VIMSA caregivers are.
+      </p>
+    </div>
+
+    <div class="challenges-grid reveal">
+      <div class="challenge-item">
+        <div class="challenge-icon">🌀</div>
+        <h3 class="challenge-title serif">Confusion</h3>
+        <p class="challenge-desc">Disorientation, repeated questions, and difficulty recognizing familiar people or places require patient, calm, expert responses.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">⚡</div>
+        <h3 class="challenge-title serif">Agitation</h3>
+        <p class="challenge-desc">Sudden outbursts, restlessness, and emotional distress can escalate quickly without caregivers trained in de-escalation.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">🚶</div>
+        <h3 class="challenge-title serif">Wandering</h3>
+        <p class="challenge-desc">Wandering is dangerous. VIMSA caregivers are trained in prevention, environmental safety, and compassionate redirection.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">🌙</div>
+        <h3 class="challenge-title serif">Sleep Disruption</h3>
+        <p class="challenge-desc">Nighttime confusion and reversed sleep cycles are exhausting for families. Our caregivers manage these with structure and routine.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">🚿</div>
+        <h3 class="challenge-title serif">Resistance to Bathing</h3>
+        <p class="challenge-desc">Hygiene refusal is common in dementia. Our caregivers use dignity-preserving, trauma-informed approaches that actually work.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">💊</div>
+        <h3 class="challenge-title serif">Medication Refusal</h3>
+        <p class="challenge-desc">When a loved one refuses medication, untrained caregivers panic. VIMSA caregivers have the skills and tools to navigate this safely.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">🎭</div>
+        <h3 class="challenge-title serif">Personality Changes</h3>
+        <p class="challenge-desc">Dementia can change who your parent is. Our caregivers understand this and respond with compassion, not confusion.</p>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-icon">💔</div>
+        <h3 class="challenge-title serif">Emotional Distress</h3>
+        <p class="challenge-desc">Fear, sadness, and grief are part of dementia. Our caregivers provide the emotional presence and safety that makes a real difference.</p>
+      </div>
+    </div>
+
+    <div class="challenges-closing reveal">
+      <p class="serif">
+        "These aren't just difficult moments. They are the moments that define the quality of your loved one's life."
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     INTRODUCING VIMSA
+════════════════════════════════════ -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-inner">
+      <div class="intro-left reveal">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="section-headline serif">
+          Not general home care.<br><em>Dementia specialists.</em>
+        </h2>
+        <p class="body-text">
+          VIMSA was built with one singular purpose: to provide exceptional, 
+          dignified home care for seniors living with dementia and cognitive decline.
+        </p>
+        <p class="body-text" style="margin-top:16px">
+          We don't try to be everything to everyone. 
+          We do one thing — dementia care — and we do it better than anyone in Calgary.
+          Because when your parent's safety and dignity are at stake, 
+          <em style="color:rgba(255,255,255,0.7)">good enough is never enough.</em>
+        </p>
+      </div>
+      <div class="intro-pillars reveal">
+        <div class="intro-pillar">
+          <span class="intro-pillar-num serif">01</span>
+          <div class="intro-pillar-content">
+            <h4 class="intro-pillar-title serif">Exclusively Dementia-Trained</h4>
+            <p class="intro-pillar-text">Every VIMSA caregiver is trained specifically for dementia and cognitive decline — not cross-trained, not generalist, not guessing.</p>
+          </div>
+        </div>
+        <div class="intro-pillar">
+          <span class="intro-pillar-num serif">02</span>
+          <div class="intro-pillar-content">
+            <h4 class="intro-pillar-title serif">Care in the Comfort of Home</h4>
+            <p class="intro-pillar-text">Familiar surroundings matter profoundly for dementia patients. We bring expert care directly to where your loved one feels safest.</p>
+          </div>
+        </div>
+        <div class="intro-pillar">
+          <span class="intro-pillar-num serif">03</span>
+          <div class="intro-pillar-content">
+            <h4 class="intro-pillar-title serif">Family-Centered Partnership</h4>
+            <p class="intro-pillar-text">You remain an essential part of the care team. Our approach keeps families informed, involved, and genuinely supported.</p>
+          </div>
+        </div>
+        <div class="intro-pillar">
+          <span class="intro-pillar-num serif">04</span>
+          <div class="intro-pillar-content">
+            <h4 class="intro-pillar-title serif">Dignity Above All</h4>
+            <p class="intro-pillar-text">Every decision, every interaction, every care plan is built around one uncompromising principle: your loved one deserves to be treated with complete dignity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     THE DIFFERENCE
+════════════════════════════════════ -->
+<section class="difference">
+  <div class="container">
+    <div class="difference-inner">
+      <div class="difference-visual reveal">
+        <div class="diff-card">
+          <h3 class="diff-card-title serif">Why Specialized Care Changes Everything</h3>
+          <div class="diff-stat">
+            <span class="diff-stat-num serif">8</span>
+            <span class="diff-stat-label">dementia-specific behaviors our caregivers are trained to manage</span>
+          </div>
+          <div class="diff-stat" style="margin-top:16px">
+            <span class="diff-stat-num serif">1</span>
+            <span class="diff-stat-label">unwavering focus — dementia and cognitive care, nothing else</span>
+          </div>
+          <div class="diff-card-accent">🤝</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">Why It Matters</p>
+        <h2 class="section-headline serif">
+          Dementia care is not regular home care. <em>It never was.</em>
+        </h2>
+        <p class="body-text">
+          A standard home caregiver is trained to help with meals, bathing, and light tasks. 
+          They are not equipped to handle a 2am episode of severe disorientation. 
+          They are not trained to redirect wandering behavior. 
+          They are not prepared for the complexity of dementia.
+        </p>
+        <p class="body-text" style="margin-top:16px">
+          When families hire a general caregiver for a parent with dementia, 
+          the result is often more anxiety — not less. The caregiver struggles. 
+          The senior senses the tension. And families are left wondering why nothing seems to help.
+        </p>
+        <p class="body-text" style="margin-top:16px; color:var(--forest); font-weight:500;">
+          VIMSA caregivers are different because they were trained differently.
+        </p>
+        <ul class="difference-benefits">
+          <li class="difference-benefit">
+            <span class="benefit-check">✓</span>
+            <p class="benefit-text"><strong>Dementia-specific training</strong> — understanding the neuroscience of cognitive decline and its behavioral expressions</p>
+          </li>
+          <li class="difference-benefit">
+            <span class="benefit-check">✓</span>
+            <p class="benefit-text"><strong>De-escalation skills</strong> — trained responses to agitation, resistance, and emotional outbursts</p>
+          </li>
+          <li class="difference-benefit">
+            <span class="benefit-check">✓</span>
+            <p class="benefit-text"><strong>Dignity-first approach</strong> — every interaction is designed to preserve self-worth and emotional safety</p>
+          </li>
+          <li class="difference-benefit">
+            <span class="benefit-check">✓</span>
+            <p class="benefit-text"><strong>Routine and structure</strong> — consistent, calming environments that reduce anxiety and confusion</p>
+          </li>
+          <li class="difference-benefit">
+            <span class="benefit-check">✓</span>
+            <p class="benefit-text"><strong>Family communication</strong> — regular updates so you always know how your loved one is doing</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     TRANSFORMATION
+════════════════════════════════════ -->
+<section class="transformation">
+  <div class="container">
+    <div class="transformation-header reveal">
+      <p class="section-eyebrow" style="justify-content:center">
+        <span style="width:28px;height:1px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:12px"></span>
+        What Changes When Care Begins
+      </p>
+      <h2 class="section-headline serif">
+        Imagine what life could look<br>like in 30 days.
+      </h2>
+    </div>
+
+    <div class="transform-grid reveal">
+      <div class="transform-card">
+        <span class="transform-icon">🌅</span>
+        <p class="transform-label">For Your Loved One</p>
+        <h3 class="transform-title serif">Safety. Routine. Calm.</h3>
+        <p class="transform-text">
+          Instead of unpredictable, frightening days, your parent experiences consistent structure. 
+          A trained caregiver who knows their rhythms, speaks calmly, and responds 
+          to confusion with patience instead of panic. Meals are managed. 
+          Medication is handled. Dignity is preserved, every single day.
+        </p>
+      </div>
+      <div class="transform-card">
+        <span class="transform-icon" style="color:var(--gold-light)">💛</span>
+        <p class="transform-label">For You</p>
+        <h3 class="transform-title serif">Peace of Mind.<br>Finally.</h3>
+        <p class="transform-text">
+          You stop holding your breath every time the phone rings. You sleep through the night. 
+          You go to work without the constant knot of worry. You show up to visit 
+          as a son or daughter again — not as an exhausted, overwhelmed caregiver. 
+          VIMSA gives you your life back.
+        </p>
+      </div>
+      <div class="transform-card">
+        <span class="transform-icon">🏠</span>
+        <p class="transform-label">For Your Family</p>
+        <h3 class="transform-title serif">A home that feels<br>like home again.</h3>
+        <p class="transform-text">
+          Dementia strains every relationship in the family. When professional, 
+          expert care is in place, the tension eases. You can visit and be present. 
+          You can make memories instead of managing crises. 
+          Your family can breathe again.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     APPROACH / HOW WE WORK
+════════════════════════════════════ -->
+<section class="approach">
+  <div class="container">
+    <div class="approach-header reveal">
+      <p class="section-eyebrow" style="justify-content:center">
+        <span style="width:28px;height:1px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:12px"></span>
+        Our Structured Care Approach
+      </p>
+      <h2 class="section-headline serif">
+        Every detail. Every day.<br><em>Every family.</em>
+      </h2>
+      <p class="body-text">
+        Exceptional dementia care doesn't happen by accident. 
+        It requires a structured, compassionate, and consistently executed process.
+      </p>
+    </div>
+
+    <div class="approach-steps reveal">
+      <div class="approach-step">
+        <div class="step-circle serif">01</div>
+        <h4 class="step-title serif">Family Consultation</h4>
+        <p class="step-text">We listen first. We learn your loved one's history, needs, personality, and preferences before a single care plan is written.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-circle serif">02</div>
+        <h4 class="step-title serif">Personalized Care Plan</h4>
+        <p class="step-text">A care plan built specifically for your loved one — not a template, not a checklist. A living document that evolves as needs change.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-circle serif">03</div>
+        <h4 class="step-title serif">Caregiver Matching</h4>
+        <p class="step-text">We carefully match your loved one with a caregiver whose temperament, skills, and experience align with their specific needs.</p>
+      </div>
+      <div class="approach-step">
+        <div class="step-circle serif">04</div>
+        <h4 class="step-title serif">Ongoing Support</h4>
+        <p class="step-text">Care is never set and forgotten. We monitor, communicate, and adjust — always with your family's input and your loved one's dignity as our guide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     DIGITAL PLATFORM
+════════════════════════════════════ -->
+<section class="platform" id="platform">
+  <div class="container">
+    <div class="platform-inner">
+      <div class="reveal">
+        <p class="section-eyebrow" style="color:var(--gold-light)">
+          <span style="width:28px;height:1px;background:var(--gold-light);display:inline-block;vertical-align:middle;margin-right:12px"></span>
+          Care Management Platform
+        </p>
+        <h2 class="section-headline serif" style="color:#fff">
+          Total visibility.<br>Complete <em style="color:var(--gold-light)">peace of mind.</em>
+        </h2>
+        <p class="body-text" style="color:rgba(255,255,255,0.6)">
+          Our secure, family-facing care management portal puts you 
+          in control — no matter where you are. 
+          Register your loved one, manage care details, 
+          and follow the caregiving process in real time.
+        </p>
+        <div class="platform-features">
+          <div class="platform-feature">
+            <div class="pf-dot"></div>
+            <div>
+              <p class="pf-title">Online Registration</p>
+              <p class="pf-text">Begin care with a simple, guided registration process — no paperwork, no office visits required.</p>
+            </div>
+          </div>
+          <div class="platform-feature">
+            <div class="pf-dot"></div>
+            <div>
+              <p class="pf-title">Real-Time Care Updates</p>
+              <p class="pf-text">Receive updates on your loved one's daily care — meals, medications, mood, and any notable events.</p>
+            </div>
+          </div>
+          <div class="platform-feature">
+            <div class="pf-dot"></div>
+            <div>
+              <p class="pf-title">Care Plan Management</p>
+              <p class="pf-text">Review and participate in care plan decisions from your phone, tablet, or computer.</p>
+            </div>
+          </div>
+          <div class="platform-feature">
+            <div class="pf-dot"></div>
+            <div>
+              <p class="pf-title">Direct Communication</p>
+              <p class="pf-text">Message your care coordinator directly through the portal — no hold music, no runaround.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform-mockup reveal">
+        <div class="mockup-header">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <span class="mockup-title">VIMSA Care Portal — Family Dashboard</span>
+        </div>
+        <div class="mockup-block">
+          <span class="mockup-tag">Today's Care Update</span>
+          <div class="mockup-label-rows">
+            <div class="mockup-label-row w80"></div>
+            <div class="mockup-label-row w60"></div>
+            <div class="mockup-label-row w45"></div>
+          </div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-bar gold"></div>
+          <div class="mockup-bar short"></div>
+        </div>
+        <div class="mockup-block">
+          <span class="mockup-tag">Medication Log</span>
+          <div class="mockup-label-rows">
+            <div class="mockup-label-row w60"></div>
+            <div class="mockup-label-row w80"></div>
+          </div>
+        </div>
+        <div class="mockup-row" style="margin-top:14px">
+          <div class="mockup-bar"></div>
+          <div class="mockup-bar gold short"></div>
+        </div>
+        <div class="mockup-block">
+          <span class="mockup-tag">Messages — Care Coordinator</span>
+          <div class="mockup-label-rows">
+            <div class="mockup-label-row w80"></div>
+            <div class="mockup-label-row w45"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     TRUST BUILDING
+════════════════════════════════════ -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-header reveal">
+      <p class="section-eyebrow" style="justify-content:center">
+        <span style="width:28px;height:1px;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:12px"></span>
+        Why Families Trust VIMSA
+      </p>
+      <h2 class="section-headline serif">
+        We built VIMSA on one promise:<br><em>never let a family face this alone.</em>
+      </h2>
+    </div>
+
+    <div class="trust-grid reveal">
+      <div class="trust-item">
+        <span class="trust-item-icon">🎯</span>
+        <h3 class="trust-item-title serif">Singular Specialization</h3>
+        <p class="trust-item-text">We focus exclusively on dementia and cognitive decline. This singular focus means our knowledge, our training, and our care is deeper than any generalist provider.</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-item-icon">🛡️</span>
+        <h3 class="trust-item-title serif">Vetted, Trained Caregivers</h3>
+        <p class="trust-item-text">Every caregiver undergoes rigorous background checks and specialized dementia training before they ever enter a client's home. Your family's safety is not negotiable.</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-item-icon">📋</span>
+        <h3 class="trust-item-title serif">Transparent & Accountable</h3>
+        <p class="trust-item-text">Through our care management platform, families see exactly what's happening with their loved one. No guessing. No wondering. Complete transparency, always.</p>
+      </div>
+    </div>
+
+    <div class="testimonial-strip reveal">
+      <div class="testimonial">
+        <p class="testimonial-text">
+          "The moment our VIMSA caregiver arrived, I knew Dad was in good hands. 
+          She knew exactly how to speak to him, how to calm him down, and how to make him feel safe. 
+          I had never seen that from anyone before."
+        </p>
+        <p class="testimonial-attr">— Michael T., son of a VIMSA client</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">
+          "We'd tried two other agencies before VIMSA. Nothing worked. 
+          VIMSA understood Mom's dementia in a way nobody else did. 
+          Within two weeks, our whole family finally had peace of mind."
+        </p>
+        <p class="testimonial-attr">— Linda K., daughter, Calgary, AB</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     CTA
+════════════════════════════════════ -->
+<section class="cta-section" id="register">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <p class="section-eyebrow">Take the First Step</p>
+      <h2 class="cta-headline serif">
+        Your loved one deserves<br><em>expert, dignified care.</em><br>Your family deserves peace.
+      </h2>
+      <p class="cta-sub">
+        You've carried this long enough. VIMSA is ready to help — 
+        with specialized care, compassionate caregivers, 
+        and a support system built entirely around your family's needs. 
+        The first step takes only a few minutes.
+      </p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-cta-primary">Register Your Loved One for Care Today</a>
+        <a href="#" style="font-size:0.85rem;color:var(--warm-gray);text-decoration:none;margin-top:6px">
+          Or call us: <strong style="color:var(--forest)">(403) 000-0000</strong>
+        </a>
+      </div>
+      <p class="cta-reassure">
+        <span>✦</span> Free initial consultation &nbsp;·&nbsp; 
+        <span>✦</span> No long-term commitment required &nbsp;·&nbsp; 
+        <span>✦</span> Care can begin within days
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name serif">VIMSA</div>
+        <div class="footer-brand-sub">Dementia &amp; Cognitive Home Care</div>
+        <p class="footer-desc">
+          Calgary's specialized dementia home care provider. 
+          Serving seniors and families across Calgary, Alberta 
+          with expert, compassionate, dignity-first care.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Care Approach</a></li>
+          <li><a href="#">Family Portal</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Get Help</h4>
+        <ul class="footer-links">
+          <li><a href="#">Register for Care</a></li>
+          <li><a href="#">Schedule a Consultation</a></li>
+          <li><a href="#">Family Resources</a></li>
+          <li><a href="#" id="caregiver-apply" style="opacity:0.6;font-size:0.78rem">Join Our Care Team</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 VIMSA Dementia &amp; Cognitive Home Care. Calgary, Alberta, Canada.</p>
+      <div style="display:flex;gap:24px">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '14px 60px' : '22px 60px';
+  });
+</script>
+</body>
+</html>
